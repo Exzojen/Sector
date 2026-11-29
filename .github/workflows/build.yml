@@ -1,0 +1,29 @@
+name: Сборка и тесты
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Собрать решение
+        run: dotnet build Sector.sln -c Release
+      - name: Запустить NUnit
+        run: dotnet test Sector.Tests -c Release --no-build
+      - name: Опубликовать приложение
+        run: >-
+          dotnet publish Sector.ConsoleApp -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=None -p:DebugSymbols=false -o artifacts/win-x64
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Sector-win-x64
+          path: artifacts/win-x64/Sector.ConsoleApp.exe
+          if-no-files-found: error
