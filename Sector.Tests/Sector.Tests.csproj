@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <Using Include="NUnit.Framework" />
+    <ProjectReference Include="..\Sector.Lib\Sector.Lib.csproj" />
   </ItemGroup>
 
 </Project>
