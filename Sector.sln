@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sector.Tests", "Sector.Test
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sector.Desktop", "Sector.Desktop\Sector.Desktop.csproj", "{B24B4F64-AB73-4855-9DEC-5AAC16A02D00}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sector.Web", "Sector.Web\Sector.Web.csproj", "{A17E926B-05E0-48BB-A0AE-3CC002768F78}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{B24B4F64-AB73-4855-9DEC-5AAC16A02D00}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B24B4F64-AB73-4855-9DEC-5AAC16A02D00}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B24B4F64-AB73-4855-9DEC-5AAC16A02D00}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A17E926B-05E0-48BB-A0AE-3CC002768F78}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A17E926B-05E0-48BB-A0AE-3CC002768F78}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A17E926B-05E0-48BB-A0AE-3CC002768F78}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A17E926B-05E0-48BB-A0AE-3CC002768F78}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
