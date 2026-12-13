@@ -25,6 +25,8 @@ public sealed class SectorController : Controller
 
         if (!TryRead(model.Angle, out double angle) || angle < 0 || angle > 360)
             ModelState.AddModelError(nameof(SectorForm.Angle), "Введите угол от 0 до 360°.");
+        else
+            model.DiagramAngle = angle;
 
         if (!ModelState.IsValid)
             return View(model);

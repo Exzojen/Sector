@@ -1,38 +1,38 @@
 @using System.Globalization
-@model Sector.Web.Models.SectorForm
-@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-<!doctype html>
-<html lang="ru">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Площадь сектора</title>
-</head>
-<body>
-    <main>
-        <h1>Площадь сектора</h1>
-        <form asp-controller="Sector" asp-action="Index" method="post">
-            <div class="field">
-                <label asp-for="Radius">Радиус, см</label>
-                <input asp-for="Radius" inputmode="decimal" aria-describedby="radius-error">
-                <span asp-validation-for="Radius" id="radius-error"></span>
-            </div>
-            <div class="field">
-                <label asp-for="Angle">Центральный угол, °</label>
-                <input asp-for="Angle" inputmode="decimal" aria-describedby="angle-range angle-error">
-                <small id="angle-range">От 0 до 360°</small>
-                <span asp-validation-for="Angle" id="angle-error"></span>
-            </div>
-            <button type="submit">Рассчитать</button>
-            <div asp-validation-summary="ModelOnly"></div>
+@model SectorForm
+@{
+    ViewData["Title"] = "Площадь сектора круга";
+    string diagramAngle = Model.DiagramAngle.ToString("0.##########", CultureInfo.InvariantCulture) + "deg";
+}
+
+<main class="calculator" aria-label="Площадь сектора круга">
+    <form asp-controller="Sector" asp-action="Index" method="post">
+        <div class="field">
+            <label asp-for="Radius">Радиус, см</label>
+            <input asp-for="Radius" inputmode="decimal" aria-describedby="radius-error" />
+            <span asp-validation-for="Radius" id="radius-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Angle">Угол, °</label>
+            <input asp-for="Angle" inputmode="decimal" aria-describedby="angle-error" />
+            <span asp-validation-for="Angle" id="angle-error"></span>
+        </div>
+        <button type="submit">Рассчитать</button>
+        <div asp-validation-summary="ModelOnly"></div>
+        <div class="result">
+            Площадь, см<sup>2</sup>
             @if (Model.Area is double area)
             {
-                <p class="result" id="result">
-                    Площадь
-                    <output for="Radius Angle">@area.ToString("G10", CultureInfo.GetCultureInfo("ru-RU")) см²</output>
-                </p>
+                <output id="result" for="Radius Angle">@area.ToString("G10", CultureInfo.GetCultureInfo("ru-RU"))</output>
             }
-        </form>
-    </main>
-</body>
-</html>
+        </div>
+    </form>
+    <figure>
+        <div class="sector-diagram @(Model.DiagramAngle == 360 ? "full-circle" : "")"
+             style="--angle: @diagramAngle" role="img" aria-label="Схема сектора круга">
+            <span class="sector-center" aria-hidden="true"></span>
+            <span class="sector-radius" aria-hidden="true">r</span>
+        </div>
+        <figcaption>S = πr<sup>2</sup> · α / 360°</figcaption>
+    </figure>
+</main>

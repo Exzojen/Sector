@@ -1,0 +1,149 @@
+:root {
+    font: 15px "Segoe UI", sans-serif;
+    color: #1f2f35;
+    background: white;
+}
+
+body {
+    margin: 0;
+}
+
+.calculator {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 634px;
+    margin: auto;
+    padding: 20px 26px;
+}
+
+.calculator form {
+    width: min(100%, 190px);
+    place-self: center;
+}
+
+.field {
+    margin-bottom: 15px;
+    color: black;
+}
+
+.field label {
+    display: block;
+    padding-bottom: 5px;
+}
+
+.field input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 4px 7px;
+    border: 1px solid #a6a9b0;
+    font: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+.field-validation-valid,
+.validation-summary-valid {
+    display: none;
+}
+
+.field-validation-error,
+.validation-summary-errors {
+    color: #9a3129;
+}
+
+.result {
+    margin-top: 22px;
+    padding-top: 10px;
+    border-top: 1px solid #cbd5d7;
+}
+
+.result output {
+    display: block;
+    margin-top: 3px;
+    color: #0b5c61;
+    font-size: 23px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.calculator figure {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    justify-items: center;
+    align-items: center;
+    min-height: 329px;
+    margin: 0;
+    padding: 12px;
+    border-radius: 6px;
+    background: #f2f6f6;
+}
+
+.calculator figcaption {
+    margin-bottom: 9px;
+    font: 23px "Cambria Math", "Times New Roman", serif;
+    text-align: center;
+}
+
+.sector-diagram {
+    box-sizing: border-box;
+    position: relative;
+    width: min(100%, 195px);
+    aspect-ratio: 1;
+    border: 1.5px solid #83999e;
+    border-radius: 50%;
+    background: conic-gradient(
+        from calc(90deg - var(--angle)),
+        #a6d6d3 0deg var(--angle),
+        transparent var(--angle) 360deg
+    );
+}
+
+.sector-diagram::before,
+.sector-diagram::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50%;
+    border-top: 1.5px solid #283f47;
+    transform-origin: left center;
+}
+
+.sector-diagram::after {
+    border-color: #216b70;
+    transform: rotate(calc(0deg - var(--angle)));
+}
+
+.sector-diagram.full-circle::after {
+    display: none;
+}
+
+.sector-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #283f47;
+    transform: translate(-50%, -50%);
+}
+
+.sector-radius {
+    position: absolute;
+    top: 53%;
+    left: 74%;
+    font-size: 14px;
+    font-style: italic;
+}
+
+@media (max-width: 520px) {
+    .calculator {
+        grid-template-columns: 1fr;
+    }
+}
