@@ -1,3 +1,6 @@
+@using System.Globalization
+@model Sector.Web.Models.SectorForm
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 <!doctype html>
 <html lang="ru">
 <head>
@@ -8,6 +11,28 @@
 <body>
     <main>
         <h1>Площадь сектора</h1>
+        <form asp-controller="Sector" asp-action="Index" method="post">
+            <div class="field">
+                <label asp-for="Radius">Радиус, см</label>
+                <input asp-for="Radius" inputmode="decimal" aria-describedby="radius-error">
+                <span asp-validation-for="Radius" id="radius-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Angle">Центральный угол, °</label>
+                <input asp-for="Angle" inputmode="decimal" aria-describedby="angle-range angle-error">
+                <small id="angle-range">От 0 до 360°</small>
+                <span asp-validation-for="Angle" id="angle-error"></span>
+            </div>
+            <button type="submit">Рассчитать</button>
+            <div asp-validation-summary="ModelOnly"></div>
+            @if (Model.Area is double area)
+            {
+                <p class="result" id="result">
+                    Площадь
+                    <output for="Radius Angle">@area.ToString("G10", CultureInfo.GetCultureInfo("ru-RU")) см²</output>
+                </p>
+            }
+        </form>
     </main>
 </body>
 </html>
